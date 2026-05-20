@@ -210,6 +210,16 @@ form button {
   gap: 14px;
 }
 
+.editor-tip {
+  margin: 6px 0 14px;
+  padding: 8px 12px;
+  border: 1px solid #f2d8e0;
+  border-radius: 10px;
+  background: #fff6f9;
+  font-size: 13px;
+  color: #74495a;
+}
+
 .scene-card {
   display: grid;
   grid-template-columns: 198px 1fr;
@@ -240,6 +250,71 @@ form button {
   font-weight: 700;
   color: #9b5c6e;
   letter-spacing: 0.04em;
+}
+
+.scene-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.scene-card__head h4 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.scene-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.scene-btn {
+  border: 1px solid #e6d6de;
+  border-radius: 10px;
+  background: #fff;
+  color: #48323b;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.scene-btn--muted {
+  margin-top: 8px;
+}
+
+.scene-btn--danger {
+  border-color: #f0b7c5;
+  color: #9a304f;
+}
+
+.scene-edit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(160px, 1fr));
+  gap: 8px;
+}
+
+.scene-card__right label {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #7a5b66;
+  font-weight: 700;
+}
+
+.scene-card__right textarea,
+.scene-card__right input,
+.scene-card__right select {
+  width: 100%;
+  border: 1px solid #ead8e0;
+  border-radius: 10px;
+  padding: 8px;
+  font: inherit;
+  font-size: 13px;
+  background: #fff;
 }
 
 .scene-card__grid {
@@ -287,6 +362,10 @@ form button {
   font-size: 12px;
   line-height: 1.55;
   color: #5d4950;
+}
+
+.scene-details label {
+  margin-top: 8px;
 }
 
 .output-card th,
@@ -347,5 +426,69 @@ footer {
 
   .scene-card__grid {
     grid-template-columns: 1fr;
+  }
+
+  .scene-edit-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .hero,
+  .input-panel,
+  .toolbar,
+  .section-title p,
+  .scene-actions,
+  .scene-btn,
+  .no-print,
+  #storyboardBtn {
+    display: none !important;
+  }
+
+  .layout {
+    display: block;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .panel,
+  .output-card,
+  .scene-card,
+  .scene-card__grid > div,
+  .scene-details {
+    box-shadow: none !important;
+    background: #fff !important;
+    border-color: #ccc !important;
+  }
+
+  .output-panel {
+    border: none;
+    padding: 0;
+  }
+
+  .scene-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    grid-template-columns: 190px 1fr;
+  }
+
+  .scene-card__img {
+    width: 180px;
+    height: 260px;
+  }
+
+  .scene-details summary {
+    display: none;
+  }
+
+  .scene-details {
+    padding: 0;
+    border: none !important;
   }
 }
