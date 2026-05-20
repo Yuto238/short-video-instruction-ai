@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ショート動画指示書AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__inner">
+      <p class="eyebrow">Short Video Direction AI</p>
+      <h1>ショート動画指示書AI</h1>
+      <p class="lead">商品情報を入力するだけで、30秒広告動画の台本・撮影指示・編集指示・チェックリストをまとめて生成。</p>
+      <div class="hero__badges">
+        <span>台本生成</span>
+        <span>撮影指示</span>
+        <span>編集指示</span>
+        <span>広告チェック</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel input-panel">
+      <div class="section-title">
+        <p>STEP 1</p>
+        <h2>動画情報を入力</h2>
+      </div>
+
+      <form id="briefForm">
+        <label>
+          企画名
+          <input name="projectTitle" value="20代スタッフの出勤ルーティーン" required />
+        </label>
+
+        <label>
+          目的
+          <select name="purpose">
+            <option>新規集客</option>
+            <option>認知拡大</option>
+            <option>採用</option>
+            <option>社内共有</option>
+            <option>問い合わせ獲得</option>
+          </select>
+        </label>
+
+        <label>
+          商品・サービス名
+          <input name="serviceName" value="店舗スタッフ採用サービス" required />
+        </label>
+
+        <label>
+          ターゲット
+          <input name="target" value="20代後半〜40代の転職検討者" required />
+        </label>
+
+        <label>
+          ターゲットの悩み
+          <textarea name="pain" rows="3" required>今の仕事の収入や働き方に不安がある。自分に合う職場を見つけたい。</textarea>
+        </label>
+
+        <label>
+          メリット・ベネフィット
+          <textarea name="benefit" rows="3" required>未経験でも相談できる。自分の生活に合った働き方を探せる。女性や若い人の事例も紹介できる。</textarea>
+        </label>
+
+        <label>
+          コアメッセージ
+          <input name="coreMessage" value="あなたに合う働き方がきっと見つかる" required />
+        </label>
+
+        <label>
+          動画形式
+          <select name="format">
+            <option>出勤ルーティーン</option>
+            <option>スタッフインタビュー</option>
+            <option>密着ドキュメント</option>
+            <option>店舗紹介</option>
+            <option>採用あるある</option>
+            <option>ビフォーアフター</option>
+          </select>
+        </label>
+
+        <label>
+          媒体
+          <select name="media">
+            <option>TikTok</option>
+            <option>Instagram Reels</option>
+            <option>YouTube Shorts</option>
+            <option>Web広告</option>
+          </select>
+        </label>
+
+        <label>
+          CTA
+          <input name="cta" value="今すぐチェック" required />
+        </label>
+
+        <label>
+          撮影場所
+          <input name="location" value="店舗内、入口、作業スペース" required />
+        </label>
+
+        <label>
+          キャスト設定
+          <input name="cast" value="スタッフ1名、カメラマン1名" required />
+        </label>
+
+        <label>
+          トーン
+          <select name="tone">
+            <option>明るくポップ</option>
+            <option>落ち着いた信頼感</option>
+            <option>親しみやすい</option>
+            <option>高級感</option>
+            <option>少し面白い</option>
+          </select>
+        </label>
+
+        <button type="submit">指示書を生成する</button>
+        <button type="button" id="storyboardBtn">絵コンテプロンプト生成（JSON）</button>
+      </form>
+    </section>
+
+    <section class="panel output-panel">
+      <div class="section-title">
+        <p>STEP 2</p>
+        <h2>生成結果</h2>
+      </div>
+      <div class="toolbar">
+        <button id="copyBtn" type="button">Markdownをコピー</button>
+        <button id="downloadBtn" type="button">.mdで保存</button>
+        <button id="copyJsonBtn" type="button" style="display:none;">JSONをコピー</button>
+      </div>
+      <article id="output" class="output-card">
+        <p class="placeholder">左のフォームを入力して「指示書を生成する」を押してください。</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>Prototype / ショート動画指示書AI</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
